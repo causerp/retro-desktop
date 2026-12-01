@@ -1,0 +1,88 @@
+name: Package release data
+description: Build deterministic portable RDB and maximum-Deflate cheat archives once per libretro-database commit.
+runs:
+  using: composite
+  steps:
+    - name: Install packaging tools
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends advancecomp zip
+
+    - name: Resolve libretro-database commit
+      id: commit
+      shell: bash
+      run: |
+        SHA=$(git ls-remote https://github.com/libretro/libretro-database.git refs/heads/master | awk 'NR == 1 { print $1 }')
+        if [[ ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+          echo "error: could not resolve libretro-database master commit" >&2
+          exit 1
+        fi
+        echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+        echo "libretro-database commit: $SHA"
+
+    - name: Compute data cache key
+      id: key
+      shell: bash
+      run: |
+        TOOL_VERSIONS=$(advzip --version | head -n1; zip -v | head -n1)
+        HASH=$( {
+          sha256sum \
+            scripts/package-data.sh \
+            scripts/fetch-libretro-database.sh \
+            crates/config/consoles.release.json
+          printf '%s\n' "$TOOL_VERSIONS"
+        } | sha256sum | cut -d' ' -f1 )
+        echo "scripts_hash=$HASH" >> "$GITHUB_OUTPUT"
+
+    - name: Restore database source cache
+      id: source_cache
+      uses: actions/cache/restore@v6
+      with:
+        path: .cache/libretro-database
+        key: libretro-database-${{ steps.commit.outputs.sha }}
+
+    - name: Restore packaged data cache
+      id: data_cache
+      uses: actions/cache/restore@v6
+      with:
+        path: release-data
+        key: release-data-${{ steps.commit.outputs.sha }}-${{ steps.key.outputs.scripts_hash }}
+
+    - name: Build deterministic portable data
+      if: steps.data_cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        LIBRETRO_DATABASE_COMMIT: ${{ steps.commit.outputs.sha }}
+      run: |
+        ./scripts/fetch-libretro-database.sh
+        ./scripts/package-data.sh "$GITHUB_WORKSPACE/release-data"
+        cp assets/generated/libretro-database-commit.txt \
+          "$GITHUB_WORKSPACE/release-data/LIBRETRO_DATABASE_COMMIT.txt"
+
+    - name: Save database source cache
+      if: steps.data_cache.outputs.cache-hit != 'true' && steps.source_cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: .cache/libretro-database
+        key: libretro-database-${{ steps.commit.outputs.sha }}
+
+    - name: Save packaged data cache
+      if: steps.data_cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: release-data
+        key: release-data-${{ steps.commit.outputs.sha }}-${{ steps.key.outputs.scripts_hash }}
+
+    - name: Report data hashes
+      shell: bash
+      run: |
+        find release-data -type f -print0 | sort -z | xargs -0 -r sha256sum
+        echo "libretro-database commit: $(cat release-data/LIBRETRO_DATABASE_COMMIT.txt)"
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: release-data
+        path: release-data/
+        if-no-files-found: error
+        retention-days: 7

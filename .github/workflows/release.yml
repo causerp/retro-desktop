@@ -1,0 +1,430 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (default: v<crate version from Cargo.toml>)"
+        required: false
+        type: string
+      draft:
+        description: "Create as a draft release"
+        required: false
+        type: boolean
+        default: false
+      prerelease:
+        description: "Mark as a pre-release"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: full
+
+jobs:
+  prepare:
+    name: prepare
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.version.outputs.name }}
+      bin: ${{ steps.version.outputs.bin }}
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        shell: bash
+        run: |
+          META=$(cargo metadata --no-deps --format-version 1)
+          NAME=$(echo "$META" | jq -r '.packages[0].name')
+          BIN=$(echo "$META" | jq -r '.packages[0].targets[] | select(.kind | index("bin")) | .name' | head -n1)
+          VERSION=$(echo "$META" | jq -r '.packages[0].version')
+          echo "name=$NAME"       >> "$GITHUB_OUTPUT"
+          echo "bin=$BIN"         >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "crate name:    $NAME"
+          echo "binary name:   $BIN"
+          echo "crate version: $VERSION"
+      - id: tag
+        shell: bash
+        run: |
+          TAG="${{ inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            TAG="v${{ steps.version.outputs.version }}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "release tag:   $TAG"
+
+  package-data:
+    name: package release data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/package-release-data
+
+  build:
+    name: build / ${{ matrix.target }}
+    needs: [prepare, package-data]
+    runs-on: ubuntu-latest
+    env:
+      RUSTC_BOOTSTRAP: "1"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Linux x86_64 glibc, baseline 2.17 (RHEL/CentOS 7, Ubuntu 16.04+,
+          # Debian 9+). Built with cargo-zigbuild.
+          - { target: x86_64-unknown-linux-gnu,  tool: zig, glibc: "2.17",
+              cores_url: "https://buildbot.libretro.com/stable/1.22.2/linux/x86_64/RetroArch_cores.7z",
+              cores_prefix: "RetroArch-Linux-x86_64/RetroArch-Linux-x86_64.AppImage.home/.config/retroarch/cores",
+              cores_ext: "so" }
+          # Linux arm64 glibc, same baseline. Cores from the aarch64 nightly.
+          # For reproducibility, pin a dated directory instead of the moving
+          # latest path.
+          - { target: aarch64-unknown-linux-gnu, tool: zig, glibc: "2.17",
+              cores_url: "https://buildbot.libretro.com/nightly/linux/aarch64/RetroArch_cores.7z",
+              cores_prefix: "RetroArch-Linux-aarch64/RetroArch-Linux-aarch64.AppImage.home/.config/retroarch/cores",
+              cores_ext: "so" }
+          # Windows x86_64 GNU - mingw-w64, self-contained against msvcrt.
+          # cpal uses WASAPI on Windows, so `alsa-sys` is never compiled.
+          - { target: x86_64-pc-windows-gnu,      tool: gnu,
+              cores_url: "https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/RetroArch_cores.7z",
+              cores_prefix: "RetroArch-Win64/cores",
+              cores_ext: "dll" }
+          # Windows ARM64 GNU (LLVM-MinGW) - no precompiled cores available.
+          - { target: aarch64-pc-windows-gnullvm, tool: gnullvm,
+              cores_url: "", cores_prefix: "", cores_ext: "" }
+          # NOTE: macOS is built in a separate workflow (release-macos.yml)
+          # so a queued or failed macOS runner never blocks this release.
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+          components: rust-src          # required by build-std
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      # --- Host (Linux) build deps ---------------------------------------
+      # alsa-sys and libudev-sys (via cpal / gilrs) locate their system
+      # headers through pkg-config at build time. Windows-target builds
+      # don't compile these crates, so installing unconditionally is
+      # harmless (a few seconds).
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2-dev \
+            libpipewire-0.3-dev \
+            libspa-0.2-dev \
+            libudev-dev \
+            pkg-config \
+            p7zip-full \
+            zip \
+            curl
+
+      - name: Install UPX
+        run: |
+          curl -fsSL -o /tmp/upx.tar.xz \
+            https://github.com/upx/upx/releases/download/v5.0.2/upx-5.0.2-amd64_linux.tar.xz
+          tar -xJf /tmp/upx.tar.xz -C /tmp
+          sudo install -m 0755 /tmp/upx-5.0.2-amd64_linux/upx /usr/local/bin/upx
+          upx --version | head -n1
+
+      # --- aarch64 cross: install arm64 ALSA/udev headers via multiarch ---
+      - name: Enable arm64 multiarch (aarch64-gnu only)
+        if: matrix.target == 'aarch64-unknown-linux-gnu'
+        run: |
+          # Keep the runner's existing Ubuntu mirrors for its native AMD64 packages.
+          for f in /etc/apt/sources.list.d/ubuntu.sources; do
+            if [ -f "$f" ] && ! grep -q '^Architectures:' "$f"; then
+              sudo sed -i '/^Types:/a Architectures: amd64' "$f"
+            fi
+          done
+
+          sudo dpkg --add-architecture arm64
+
+          . /etc/os-release
+          SUITE="${UBUNTU_CODENAME:-${VERSION_CODENAME}}"
+
+          sudo tee /etc/apt/sources.list.d/arm64.sources >/dev/null <<EOF
+          Types: deb
+          URIs: https://ports.ubuntu.com/ubuntu-ports/
+          Suites: ${SUITE} ${SUITE}-updates ${SUITE}-backports ${SUITE}-security
+          Components: main restricted universe multiverse
+          Architectures: arm64
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          EOF
+
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends --allow-downgrades \
+            libasound2-dev:arm64 \
+            libpipewire-0.3-dev:arm64 \
+            libspa-0.2-dev:arm64 \
+            libudev-dev:arm64
+
+      # --- Linux builds (zig + glibc floor) ------------------------------
+      - name: Setup zig
+        if: matrix.tool == 'zig'
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.13.0
+
+      - name: Install cargo-zigbuild
+        if: matrix.tool == 'zig'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-zigbuild
+
+      # --- Windows x86_64 GNU (mingw-w64) --------------------------------
+      - name: Install mingw-w64
+        if: matrix.tool == 'gnu'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mingw-w64
+
+      # --- Windows ARM64 GNU (LLVM-MinGW) --------------------------------
+      - name: Setup gnullvm toolchain
+        if: matrix.tool == 'gnullvm'
+        uses: taiki-e/setup-cross-toolchain-action@v1
+        with:
+          target: ${{ matrix.target }}
+
+      # --- Builds --------------------------------------------------------
+      #
+      # Linux glibc targets use cargo-zigbuild with a versioned suffix
+      # (`<triple>.<glibc>`). The suffix tells zigbuild to synthesize stub
+      # libraries pinned to that glibc version, so the linked binary never
+      # references a symbol newer than the floor. For aarch64 cross, the
+      # PKG_CONFIG_* variables let alsa-sys find the arm64 ALSA .pc files
+      # installed by the multiarch step above. The native x86_64 build
+      # needs no PKG_CONFIG override — pkg-config's default search path
+      # already includes the host's /usr/lib/x86_64-linux-gnu/pkgconfig.
+
+      - name: Build (zigbuild, glibc ${{ matrix.glibc }}, native)
+        if: matrix.tool == 'zig' && matrix.target == 'x86_64-unknown-linux-gnu'
+        run: |
+          cargo zigbuild \
+            --locked \
+            --config ./.cargo/release.toml \
+            --release \
+            --target ${{ matrix.target }}.${{ matrix.glibc }}
+
+      - name: Build (zigbuild, glibc ${{ matrix.glibc }}, cross)
+        if: matrix.tool == 'zig' && matrix.target == 'aarch64-unknown-linux-gnu'
+        env:
+          PKG_CONFIG_ALLOW_CROSS: "1"
+          PKG_CONFIG_PATH: "/usr/lib/aarch64-linux-gnu/pkgconfig"
+        run: |
+          cargo zigbuild \
+            --locked \
+            --config ./.cargo/release.toml \
+            --release \
+            --target ${{ matrix.target }}.${{ matrix.glibc }}
+
+      - name: Build (gnu)
+        if: matrix.tool == 'gnu'
+        run: cargo build --locked --config ./.cargo/release.toml --release --target ${{ matrix.target }}
+
+      - name: Build (gnullvm)
+        if: matrix.tool == 'gnullvm'
+        run: cargo build --locked --config ./.cargo/release.toml --release --target ${{ matrix.target }}
+        env:
+          RUSTFLAGS: "-C target-feature=+crt-static"
+
+      # --- Cores ---------------------------------------------------------
+      #
+      # The bundled core list comes from cores.release.json. The cache key
+      # is derived from a hash of the sorted list, so adding or removing a
+      # core automatically busts the cache.
+
+      - name: Compute core list from cores.release.json
+        id: core_hash
+        if: matrix.cores_url != ''
+        run: |
+          CORES=$(python3 - <<'PY'
+          import json
+          with open("crates/config/cores.release.json", encoding="utf-8") as f:
+              print(" ".join(sorted(json.load(f))))
+          PY
+          )
+          echo "cores=$CORES" >> "$GITHUB_OUTPUT"
+          echo "hash=$(printf '%s\n' "$CORES" | tr ' ' '\n' | sort | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        id: core_cache
+        if: matrix.cores_url != ''
+        with:
+          path: cores_out
+          key: libretro-cores-v1-${{ steps.core_hash.outputs.hash }}-${{ matrix.target }}
+
+      - name: Download and extract cores
+        if: matrix.cores_url != '' && steps.core_cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          curl -fL -o /tmp/RetroArch_cores.7z "${{ matrix.cores_url }}"
+
+          # List the archive once so we can check per-core availability without
+          # running 7z once per core. Not every core is built for every
+          # target (e.g. a core may be missing from a target archive), so we extract what
+          # is present and warn about the rest.
+          7z l /tmp/RetroArch_cores.7z > /tmp/archive_listing.txt
+
+          mkdir -p cores_out
+          declare -a present_paths=()
+          missing_list=""
+          for core in ${{ steps.core_hash.outputs.cores }}; do
+            path="${{ matrix.cores_prefix }}/${core}.${{ matrix.cores_ext }}"
+            if grep -qF -- "$path" /tmp/archive_listing.txt; then
+              present_paths+=("$path")
+            else
+              missing_list="$missing_list $core"
+            fi
+          done
+
+          if [ ${#present_paths[@]} -eq 0 ]; then
+            echo "ERROR: no requested cores found in archive for ${{ matrix.target }}"
+            exit 1
+          fi
+
+          7z e /tmp/RetroArch_cores.7z "${present_paths[@]}" -ocores_out -y
+
+          if [ -n "$missing_list" ]; then
+            echo "::warning::Cores not available for ${{ matrix.target }}:${missing_list}"
+          fi
+
+          echo "Bundled cores for ${{ matrix.target }}:"
+          ls cores_out
+          echo "Total: $(ls cores_out | wc -l) present, $(echo $missing_list | wc -w) missing"
+
+      - name: Report cached cores
+        if: matrix.cores_url != '' && steps.core_cache.outputs.cache-hit == 'true'
+        run: |
+          echo "Restored from cache for ${{ matrix.target }}:"
+          ls cores_out
+          echo "Total: $(ls cores_out | wc -l) cores"
+
+      - name: Download packaged data
+        uses: actions/download-artifact@v8
+        with:
+          name: release-data
+          path: release_data
+
+      # --- Package -------------------------------------------------------
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG='${{ needs.prepare.outputs.tag }}'
+          NAME='${{ needs.prepare.outputs.name }}'
+          BIN='${{ needs.prepare.outputs.bin }}'
+          TARGET='${{ matrix.target }}'
+          GLIBC='${{ matrix.glibc }}'
+          mkdir -p dist staging
+          cp README.md License.txt staging/ 2>/dev/null || true
+
+          # Bundle precompiled cores next to the binary.
+          if [ -d "cores_out" ] && [ -n "$(ls -A cores_out 2>/dev/null)" ]; then
+            mkdir -p staging/cores
+            cp cores_out/* staging/cores/
+            echo "Bundled $(ls cores_out | wc -l) cores in staging/cores/"
+          else
+            echo "No precompiled cores for $TARGET — shipping binary only."
+          fi
+
+          if [[ "$TARGET" == *windows* ]]; then
+            STAGED_BIN="${BIN}.exe"
+            cp "target/${TARGET}/release/${STAGED_BIN}" staging/
+            ARCHIVE="${NAME}-${TAG}-${TARGET}.zip"
+          else
+            STAGED_BIN="${BIN}"
+            cp "target/${TARGET}/release/${STAGED_BIN}" staging/
+            if [[ -n "$GLIBC" ]]; then
+              ARCHIVE="${NAME}-${TAG}-${TARGET}-glibc${GLIBC}.tar.gz"
+            else
+              ARCHIVE="${NAME}-${TAG}-${TARGET}.tar.gz"
+            fi
+          fi
+
+          # UPX the binary and cores, then lay out the portable data tree.
+          ./scripts/package-release.sh staging "$STAGED_BIN" release_data
+
+          if [[ "$TARGET" == *windows* ]]; then
+            ( cd staging && zip -r9 "../dist/${ARCHIVE}" . )
+          else
+            tar -cf - -C staging . | gzip -9 > "dist/${ARCHIVE}"
+          fi
+
+          if command -v sha256sum >/dev/null 2>&1; then
+            ( cd dist && sha256sum "$ARCHIVE" > "SHA256SUMS-${TARGET}" )
+          else
+            ( cd dist && shasum -a 256 "$ARCHIVE" > "SHA256SUMS-${TARGET}" )
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ needs.prepare.outputs.name }}-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: release ${{ needs.prepare.outputs.tag }}
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write   # required to dispatch release-macos.yml via workflow_dispatch
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: ${{ needs.prepare.outputs.name }}-*
+          path: dist
+          merge-multiple: true
+
+      - name: Merge checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          cat SHA256SUMS-* | sort -k2 > SHA256SUMS
+          rm -f SHA256SUMS-*
+          echo "Release contents:"
+          ls -la
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: ${{ needs.prepare.outputs.bin }} ${{ needs.prepare.outputs.tag }}
+          draft: ${{ inputs.draft }}
+          prerelease: ${{ inputs.prerelease }}
+          generate_release_notes: true
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/SHA256SUMS
+
+      # GitHub suppresses `release: published` events that originate from the
+      # default GITHUB_TOKEN (to prevent recursive workflows). workflow_dispatch
+      # is exempt, so we explicitly kick off the macOS workflow here instead of
+      # relying on the release event.
+      - name: Trigger macOS release workflow
+        if: ${{ !inputs.draft }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh workflow run release-macos.yml \
+            --repo "${{ github.repository }}" \
+            -f tag="$TAG"
+          echo "dispatched release-macos.yml for $TAG"

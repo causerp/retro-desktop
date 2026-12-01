@@ -1,0 +1,60 @@
+[package]
+description = "Backend runtime: libretro FFI, IPC, shared state, hardware rendering, and the worker host."
+edition.workspace = true
+license.workspace = true
+name = "retro-core"
+version.workspace = true
+
+[dependencies]
+app-config = { path = "../config" }
+bincode-next = { workspace = true }
+cpal = { workspace = true }
+glow = "0.18"
+image = { workspace = true }
+libc = "0.2.191"
+libloading = { workspace = true }
+log = { workspace = true }
+memmap2 = { workspace = true }
+raw-window-handle = "0.6"
+ringbuf = { workspace = true }
+rubato = "5.1.0"
+serde = { workspace = true }
+serde_json = "1.0.154"
+thiserror = { workspace = true }
+wgpu = { version = "30", default-features = false, features = ["vulkan"] }
+wsola = { workspace = true }
+zstd = "0.14.5"
+
+[target.'cfg(any(target_os = "linux", target_os = "freebsd", target_os = "dragonfly", target_os = "netbsd"))'.dependencies]
+cpal = { workspace = true, features = ["pipewire", "pulseaudio"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ash = "0.38.0"
+glutin = { git = "https://github.com/rust-windowing/glutin", rev = "d9a59b0", default-features = false, features = ["egl"] }
+pollster = "1.0.3"
+wgpu-hal = { version = "30.0.2", default-features = false, features = ["vulkan"] }
+
+[target.'cfg(windows)'.dependencies]
+ash = "0.38.0"
+glutin = { git = "https://github.com/rust-windowing/glutin", rev = "d9a59b0", default-features = false, features = ["wgl"] }
+pollster = "1.0.3"
+wgpu-hal = { version = "30.0.2", default-features = false, features = ["vulkan"] }
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+ash = "0.38.0"
+glutin = { git = "https://github.com/rust-windowing/glutin", rev = "d9a59b0", default-features = false }
+pollster = "1.0.3"
+wgpu-hal = { version = "30.0.2", default-features = false, features = ["vulkan"] }
+
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"

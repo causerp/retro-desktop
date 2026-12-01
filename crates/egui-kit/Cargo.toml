@@ -1,0 +1,22 @@
+[package]
+description = "egui design system: theme, fonts, icons, and Win32-aligned widgets, plus a gallery example."
+edition.workspace = true
+license.workspace = true
+name = "retro-egui-kit"
+version.workspace = true
+
+[dependencies]
+egui = { workspace = true, features = ["default_fonts"] }
+egui_extras = { workspace = true }
+egui-lucide = "0.2.0"
+# Only the platform palette probe is used (the Native theme). Its
+# widgets and menu/choice navigation are not used; ours are in widgets/.
+egui_native_look = "0.2.0"
+log = { workspace = true }
+
+[dev-dependencies]
+eframe = { workspace = true }
+env_logger = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retro Desktop - a desktop-first libretro frontend</title>
+  <meta name="description" content="A cross-platform, multi-tab libretro frontend for the desktop. Built in Rust with egui.">
+  <meta property="og:title" content="Retro Desktop">
+  <meta property="og:description" content="A desktop-first libretro frontend: multi-tab, process-isolated, built in Rust.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Rust + egui + libretro</p>
+      <h1>Retro Desktop</h1>
+      <p class="lede">A desktop-first libretro frontend. Multi-tab, process-isolated, and built for the way you actually use a computer.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/causerp/retro-desktop/releases/latest">Download latest release</a>
+        <a class="button" href="https://github.com/causerp/retro-desktop">View on GitHub</a>
+        <a class="button quiet" href="https://github.com/causerp/retro-desktop/blob/main/docs/release-notes.md">Release notes</a>
+      </div>
+      <p class="note">Windows, macOS, and Linux. Loads third-party libretro cores - it does not emulate anything itself.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Screenshots</h2>
+      <div class="gallery">
+        <figure>
+          <img src="screenshots/01-main.png" width="420" alt="Main window">
+          <figcaption>Main window</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/02-game-library.png" width="420" alt="Game library">
+          <figcaption>Game library</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/03-game-playing.png" width="420" alt="Game playing">
+          <figcaption>Game playing</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/04-osd.png" width="420" alt="In-game OSD">
+          <figcaption>In-game OSD</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/05-multi-tab.png" width="420" alt="Multi-tab gaming">
+          <figcaption>Multi-tab gaming</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/06-settings.png" width="420" alt="Settings">
+          <figcaption>Settings</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why another frontend?</h2>
+      <p>RetroArch is excellent, but its UI is designed for gamepads and home-theater PCs. Retro Desktop is the opposite: a real menu bar, real dialogs, and a Qt-style desktop application in the spirit of Duckstation, PCSX2, and Dolphin.</p>
+      <p>The goal is a browser for games: many games open in tabs, paused, restored on reboot, and resumed when you select the tab. Each game runs in its own process, so a broken core takes down one tab, not the application.</p>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+      <div class="features">
+        <div><h3>Multi-tab, isolated</h3><p>One worker process per game. Browser-like session restore, crash isolation, and per-tab audio.</p></div>
+        <div><h3>Save states and resume</h3><p>Save cards with screenshots, quick save/load, rewind, speed control, and clean-exit resume.</p></div>
+        <div><h3>Library and content</h3><p>Folder and archive sources, RDB metadata, console detection, cheats, and BIOS handling.</p></div>
+        <div><h3>Shaders</h3><p>2xSaI, MMPX, SuperEagle, Bicubic, and xBRZ with RetroArch-style pass chains.</p></div>
+        <div><h3>Desktop input</h3><p>Keyboard and gamepad bindings, mouse capture for supported cores, and an in-game OSD.</p></div>
+        <div><h3>Portable and Wine</h3><p>Run from a portable folder. Wine uses the Glow renderer; GPU shaders are unavailable there.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Supported systems</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Family</th><th>Console</th><th>Core</th></tr></thead>
+          <tbody>
+            <tr><td>Sega 8/16-bit</td><td>Master System, Genesis, Game Gear, SG-1000, Sega CD</td><td>Genesis Plus GX</td></tr>
+            <tr><td>Sega 32X</td><td>32X</td><td>PicoDrive</td></tr>
+            <tr><td>Nintendo 8-bit</td><td>NES / Famicom</td><td>Mesen</td></tr>
+            <tr><td>Nintendo 16-bit</td><td>SNES / Super Famicom</td><td>Snes9x</td></tr>
+            <tr><td>Nintendo handheld</td><td>Game Boy, Game Boy Color, Game Boy Advance</td><td>mGBA</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Release builds support this set. PlayStation, N64, DOS, Saturn, and Dreamcast remain development-only.</p>
+    </section>
+
+    <section>
+      <h2>Download</h2>
+      <p>Grab the current build from GitHub Releases:</p>
+      <p><a class="button primary" href="https://github.com/causerp/retro-desktop/releases/latest">Open latest release</a></p>
+      <p>Available targets include Windows x86_64 and ARM64, Linux x86_64 and ARM64, and macOS. Exact asset names and checksums are on the release page.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Retro Desktop</span>
+      <nav>
+        <a href="https://github.com/causerp/retro-desktop">GitHub</a>
+        <a href="https://github.com/causerp/retro-desktop/blob/main/docs/release-notes.md">Release notes</a>
+        <a href="https://github.com/causerp/retro-desktop/blob/main/License.txt">License</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

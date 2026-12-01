@@ -1,0 +1,206 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'site/**'
+      - 'License.txt'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'site/**'
+      - 'License.txt'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: full
+  RUSTDOCFLAGS: -D warnings
+
+jobs:
+  validate:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: 'linux - linux-x86_64',   key: linux-x86_64,   os: ubuntu-latest,  kind: host }
+          - { name: 'macos - native',         key: macos,          os: macos-latest,   kind: host }
+          - { name: 'windows - native',       key: windows,        os: windows-latest, kind: host }
+          - { name: 'linux - linux-aarch64',  key: linux-aarch64,  os: ubuntu-latest,  kind: cross,
+              target: aarch64-unknown-linux-gnu, tool: zig, glibc: "2.17" }
+          - { name: 'linux - windows-x86_64', key: windows-x86_64, os: ubuntu-latest, kind: cross,
+              target: x86_64-pc-windows-gnu, tool: gnu }
+          - { name: 'linux - windows-aarch64', key: windows-aarch64, os: ubuntu-latest, kind: cross,
+              target: aarch64-pc-windows-gnullvm, tool: gnullvm }
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Rust (Linux host)
+        if: matrix.kind == 'host' && matrix.os == 'ubuntu-latest'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Install Rust (macOS/Windows host)
+        if: matrix.kind == 'host' && matrix.os != 'ubuntu-latest'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Install Rust (cross target)
+        if: matrix.kind == 'cross'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ci-${{ matrix.key }}
+
+      - name: Install Linux system dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2-dev \
+            libpipewire-0.3-dev \
+            libspa-0.2-dev \
+            libudev-dev \
+            pkg-config \
+            jq
+
+      - name: Enable arm64 multiarch
+        if: matrix.target == 'aarch64-unknown-linux-gnu'
+        run: |
+          for f in /etc/apt/sources.list.d/ubuntu.sources; do
+            if [ -f "$f" ] && ! grep -q '^Architectures:' "$f"; then
+              sudo sed -i '/^Types:/a Architectures: amd64' "$f"
+            fi
+          done
+          sudo dpkg --add-architecture arm64
+          . /etc/os-release
+          SUITE="${UBUNTU_CODENAME:-${VERSION_CODENAME}}"
+          sudo tee /etc/apt/sources.list.d/arm64.sources >/dev/null <<EOF
+          Types: deb
+          URIs: https://ports.ubuntu.com/ubuntu-ports/
+          Suites: ${SUITE} ${SUITE}-updates ${SUITE}-backports ${SUITE}-security
+          Components: main restricted universe multiverse
+          Architectures: arm64
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          EOF
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends --allow-downgrades \
+            libasound2-dev:arm64 \
+            libpipewire-0.3-dev:arm64 \
+            libspa-0.2-dev:arm64 \
+            libudev-dev:arm64
+
+      - name: Setup zig
+        if: matrix.tool == 'zig'
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.13.0
+
+      - name: Install cargo-zigbuild
+        if: matrix.tool == 'zig'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-zigbuild
+
+      - name: Install mingw-w64
+        if: matrix.tool == 'gnu'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mingw-w64
+
+      - name: Setup gnullvm toolchain
+        if: matrix.tool == 'gnullvm'
+        uses: taiki-e/setup-cross-toolchain-action@v1
+        with:
+          target: ${{ matrix.target }}
+
+      # --- Native host validation -----------------------------------------
+      - name: Crate boundaries
+        if: matrix.kind == 'host' && matrix.os == 'ubuntu-latest'
+        run: ./scripts/check-crate-boundaries.sh
+
+      - name: Rustfmt
+        if: matrix.kind == 'host' && matrix.os == 'ubuntu-latest'
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        if: matrix.kind == 'host'
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
+
+      - name: Tests
+        if: matrix.kind == 'host'
+        run: cargo test --locked --all-targets
+
+      - name: Doc tests
+        if: matrix.kind == 'host'
+        run: cargo test --locked --doc
+
+      - name: Rustdoc
+        if: matrix.kind == 'host' && matrix.os == 'ubuntu-latest'
+        run: cargo doc --no-deps --locked
+
+      - name: Build
+        if: matrix.kind == 'host'
+        run: cargo build --locked
+
+      - name: CLI stdout smoke test (Windows)
+        if: matrix.name == 'windows - native'
+        shell: cmd
+        run: |
+          target\debug\retro-desktop.exe --version > cli-version.txt
+          type cli-version.txt
+          findstr /I /C:"retro" cli-version.txt
+          del cli-version.txt
+
+      - name: Verify host binary
+        if: matrix.kind == 'host' && matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          set -euo pipefail
+          META=$(cargo metadata --no-deps --format-version 1)
+          BIN=$(echo "$META" | jq -r '.packages[0].targets[] | select(.kind | index("bin")) | .name' | head -n1)
+          test -x "target/debug/${BIN}"
+
+      # --- Cross-target builds --------------------------------------------
+      - name: Build Linux aarch64
+        if: matrix.tool == 'zig'
+        env:
+          PKG_CONFIG_ALLOW_CROSS: "1"
+          PKG_CONFIG_PATH: "/usr/lib/aarch64-linux-gnu/pkgconfig"
+        run: cargo zigbuild --locked --target ${{ matrix.target }}.${{ matrix.glibc }}
+
+      - name: Build Windows x86_64
+        if: matrix.tool == 'gnu'
+        run: cargo build --locked --target ${{ matrix.target }}
+
+      - name: Build Windows aarch64
+        if: matrix.tool == 'gnullvm'
+        env:
+          RUSTFLAGS: "-C target-feature=+crt-static"
+        run: cargo build --locked --target ${{ matrix.target }}
+
+      - name: Verify cross binary
+        if: matrix.kind == 'cross'
+        shell: bash
+        run: |
+          set -euo pipefail
+          META=$(cargo metadata --no-deps --format-version 1)
+          BIN=$(echo "$META" | jq -r '.packages[0].targets[] | select(.kind | index("bin")) | .name' | head -n1)
+          if [[ "${{ matrix.target }}" == *windows* ]]; then
+            test -f "target/${{ matrix.target }}/debug/${BIN}.exe"
+          else
+            test -x "target/${{ matrix.target }}/debug/${BIN}"
+          fi

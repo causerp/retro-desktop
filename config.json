@@ -1,0 +1,87 @@
+{
+  "global": {
+    "language": "en-US",
+    "theme": "fusion",
+    "osd_theme": null,
+    "fullscreen": false,
+    "audio_latency": "medium",
+    "video_filter": "nearest",
+    "video_shader": "2xsai",
+    "last_rom_dir": null
+  },
+  "audio": {
+    "hq_resampler": false,
+    "ff_pitch_preserved": true
+  },
+  "logging": {
+    "save_to_disk": false,
+    "max_entries": 5000,
+    "path": "logs/retro.log",
+    "level": "info"
+  },
+  "paths": {},
+  "save_states": {
+    "limit": 25,
+    "rewind_frames": 300,
+    "rewind_granularity": 1,
+    "rewind_buffer_mb": 48
+  },
+  "window": {
+    "gameplay_fullscreen": false
+  },
+  "tab_bar": {
+    "enabled": false
+  },
+  "menu_bar": {
+    "enabled": true
+  },
+  "emulation": {
+    "pause_on_focus_loss": false,
+    "auto_resume_on_tab_switch": false,
+    "audio_effects_muted": false,
+    "fast_forward_ratio": 2.0,
+    "speed": 1.0,
+    "resume_autosave_secs": 0
+  },
+  "input": {
+    "consoles": {}
+  },
+  "library": {
+    "folders": {}
+  },
+  "shortcuts": {
+    "enabled": false,
+    "egui_zoom_enabled": true,
+    "egui_quit_enabled": false
+  },
+  "ui": {
+    "toolbar_enabled": true,
+    "toolbar_labels": true,
+    "status_bar_enabled": true,
+    "zoom_factor": 1.0,
+    "osd_enabled": true,
+    "status_bar_format": "{core} | {internal} -> {draw} ({scale}) | {aspect} | {filter} / {shader}",
+    "custom_titlebar": false,
+    "main_window": {
+      "size": [
+        640.0,
+        602.0
+      ],
+      "maximized": false
+    },
+    "osd_notifications": true
+  },
+  "video": {
+    "aspect_ratio": "square",
+    "keep_aspect": true,
+    "hw_render": "auto",
+    "hw_fallback_to_software": true,
+    "integer_scale": false
+  },
+  "core_options": {},
+  "core_management": {
+    "disabled_bundled": [],
+    "enabled_bundled": [],
+    "enabled_discovered": []
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "gamegear": {
+    "display_name": "Sega Game Gear",
+    "rom_extensions": ["gg"],
+    "default_pad": "standard",
+    "players": 1,
+    "preferred_core": "genesis_plus_gx_libretro",
+    "rdb_names": ["Sega - Game Gear"],
+    "pads": {
+      "standard": {
+        "display_name": "Game Gear",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "1",          "label": "1",           "libretro": 0,  "keys": ["J", "U", "1"],     "buttons": ["South"]},
+          {"id": "2",          "label": "2",           "libretro": 8,  "keys": ["K", "I", "2"],     "buttons": ["East"]},
+          {"id": "start",      "label": "Start",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      }
+    }
+  },
+  "gb": {
+    "display_name": "Nintendo Game Boy",
+    "rom_extensions": ["gb"],
+    "default_pad": "standard",
+    "players": 1,
+    "preferred_core": "mgba_libretro",
+    "rdb_names": ["Nintendo - Game Boy"],
+    "pads": {
+      "standard": {
+        "display_name": "Game Boy",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "a",          "label": "A",           "libretro": 8,  "keys": ["J", "U", "1"],     "buttons": ["South"]},
+          {"id": "b",          "label": "B",           "libretro": 0,  "keys": ["K", "I", "2"],     "buttons": ["East"]},
+          {"id": "select",     "label": "Select",      "libretro": 2,  "keys": ["Backspace"],       "buttons": ["Select"]},
+          {"id": "start",      "label": "Start",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      }
+    }
+  },
+  "gba": {
+    "display_name": "Nintendo Game Boy Advance",
+    "rom_extensions": ["gba"],
+    "default_pad": "standard",
+    "players": 1,
+    "preferred_core": "mgba_libretro",
+    "rdb_names": ["Nintendo - Game Boy Advance"],
+    "pads": {
+      "standard": {
+        "display_name": "Game Boy Advance",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "a",          "label": "A",           "libretro": 8,  "keys": ["J", "U", "1"],     "buttons": ["South"]},
+          {"id": "b",          "label": "B",           "libretro": 0,  "keys": ["K", "I", "2"],     "buttons": ["East"]},
+          {"id": "l",          "label": "L",           "libretro": 10, "keys": ["5"],               "buttons": ["LeftTrigger"]},
+          {"id": "r",          "label": "R",           "libretro": 11, "keys": ["6"],               "buttons": ["RightTrigger"]},
+          {"id": "select",     "label": "Select",      "libretro": 2,  "keys": ["Backspace"],       "buttons": ["Select"]},
+          {"id": "start",      "label": "Start",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      }
+    }
+  },
+  "gbc": {
+    "display_name": "Nintendo Game Boy Color",
+    "rom_extensions": ["gbc"],
+    "default_pad": "standard",
+    "players": 1,
+    "preferred_core": "mgba_libretro",
+    "rdb_names": ["Nintendo - Game Boy Color"],
+    "pads": {
+      "standard": {
+        "display_name": "Game Boy Color",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "a",          "label": "A",           "libretro": 8,  "keys": ["J", "U", "1"],     "buttons": ["South"]},
+          {"id": "b",          "label": "B",           "libretro": 0,  "keys": ["K", "I", "2"],     "buttons": ["East"]},
+          {"id": "select",     "label": "Select",      "libretro": 2,  "keys": ["Backspace"],       "buttons": ["Select"]},
+          {"id": "start",      "label": "Start",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      }
+    }
+  },
+  "genesis": {
+    "display_name": "Sega Genesis",
+    "rom_extensions": ["md", "gen", "bin", "smd"],
+    "default_pad": "6button",
+    "players": 2,
+    "preferred_core": "genesis_plus_gx_libretro",
+    "rdb_names": ["Sega - Mega Drive - Genesis", "Sega - Genesis"],
+    "pads": {
+      "3button": {
+        "display_name": "3-Button Pad",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "a",          "label": "A",           "libretro": 0,  "keys": ["J", "U", "1"],     "buttons": ["South"]},
+          {"id": "b",          "label": "B",           "libretro": 8,  "keys": ["K", "I", "2"],     "buttons": ["East"]},
+          {"id": "c",          "label": "C",           "libretro": 1,  "keys": ["L", "O", "3"],     "buttons": ["North"]},
+          {"id": "start",      "label": "Start",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      },
+      "6button": {
+        "display_name": "6-Button Pad",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "a",          "label": "A",           "libretro": 0,  "keys": ["J", "1"],          "buttons": ["South"]},
+          {"id": "b",          "label": "B",           "libretro": 8,  "keys": ["K", "2"],          "buttons": ["East"]},
+          {"id": "c",          "label": "C",           "libretro": 1,  "keys": ["L", "3"],          "buttons": ["North"]},
+          {"id": "x",          "label": "X",           "libretro": 10, "keys": ["U", "4"],          "buttons": ["West"]},
+          {"id": "y",          "label": "Y",           "libretro": 9,  "keys": ["I", "5"],          "buttons": ["LeftTrigger"]},
+          {"id": "z",          "label": "Z",           "libretro": 11, "keys": ["O", "6"],          "buttons": ["RightTrigger"]},
+          {"id": "start",      "label": "Start",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      }
+    }
+  },
+  "mastersystem": {
+    "display_name": "Sega Master System",
+    "rom_extensions": ["sms"],
+    "default_pad": "standard",
+    "players": 2,
+    "preferred_core": "genesis_plus_gx_libretro",
+    "rdb_names": ["Sega - Master System - Mark III", "Sega - Master System"],
+    "pads": {
+      "standard": {
+        "display_name": "Standard Pad",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "1",          "label": "1",           "libretro": 0,  "keys": ["J", "U", "1"],     "buttons": ["South"]},
+          {"id": "2",          "label": "2",           "libretro": 8,  "keys": ["K", "I", "2"],     "buttons": ["East"]},
+          {"id": "pause",      "label": "Pause",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      }
+    }
+  },
+  "nes": {
+    "display_name": "Nintendo NES",
+    "rom_extensions": ["nes"],
+    "default_pad": "standard",
+    "players": 2,
+    "preferred_core": "mesen_libretro",
+    "rdb_names": ["Nintendo - Nintendo Entertainment System", "Nintendo - NES"],
+    "pads": {
+      "standard": {
+        "display_name": "NES Controller",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "a",          "label": "A",           "libretro": 8,  "keys": ["J", "U", "1"],     "buttons": ["South"]},
+          {"id": "b",          "label": "B",           "libretro": 0,  "keys": ["K", "I", "2"],     "buttons": ["East"]},
+          {"id": "select",     "label": "Select",      "libretro": 2,  "keys": ["Backspace"],       "buttons": ["Select"]},
+          {"id": "start",      "label": "Start",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      }
+    }
+  },
+  "sega32x": {
+    "display_name": "Sega 32X",
+    "rom_extensions": ["32x", "bin", "md", "gen"],
+    "default_pad": "6button",
+    "players": 2,
+    "preferred_core": "picodrive_libretro",
+    "rdb_names": ["Sega - 32X"],
+    "pads": {
+      "6button": {
+        "display_name": "6-Button Pad",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "a",          "label": "A",           "libretro": 0,  "keys": ["J", "1"],          "buttons": ["South"]},
+          {"id": "b",          "label": "B",           "libretro": 8,  "keys": ["K", "2"],          "buttons": ["East"]},
+          {"id": "c",          "label": "C",           "libretro": 1,  "keys": ["L", "3"],          "buttons": ["North"]},
+          {"id": "x",          "label": "X",           "libretro": 10, "keys": ["U", "4"],          "buttons": ["West"]},
+          {"id": "y",          "label": "Y",           "libretro": 9,  "keys": ["I", "5"],          "buttons": ["LeftTrigger"]},
+          {"id": "z",          "label": "Z",           "libretro": 11, "keys": ["O", "6"],          "buttons": ["RightTrigger"]},
+          {"id": "mode",       "label": "Mode",        "libretro": 2,  "keys": ["Backspace"],       "buttons": ["Select"]},
+          {"id": "start",      "label": "Start",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      }
+    }
+  },
+  "segacd": {
+    "display_name": "Sega CD",
+    "rom_extensions": ["cue", "chd", "iso", "ccd", "m3u", "toc", "mds"],
+    "default_pad": "6button",
+    "players": 2,
+    "preferred_core": "genesis_plus_gx_libretro",
+    "multi_file_archives": true,
+    "rdb_names": ["Sega - Mega-CD - Sega CD"],
+    "pads": {
+      "6button": {
+        "display_name": "6-Button Pad",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "a",          "label": "A",           "libretro": 0,  "keys": ["J", "1"],          "buttons": ["South"]},
+          {"id": "b",          "label": "B",           "libretro": 8,  "keys": ["K", "2"],          "buttons": ["East"]},
+          {"id": "c",          "label": "C",           "libretro": 1,  "keys": ["L", "3"],          "buttons": ["North"]},
+          {"id": "x",          "label": "X",           "libretro": 10, "keys": ["U", "4"],          "buttons": ["West"]},
+          {"id": "y",          "label": "Y",           "libretro": 9,  "keys": ["I", "5"],          "buttons": ["LeftTrigger"]},
+          {"id": "z",          "label": "Z",           "libretro": 11, "keys": ["O", "6"],          "buttons": ["RightTrigger"]},
+          {"id": "start",      "label": "Start",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      }
+    }
+  },
+  "sg1000": {
+    "display_name": "Sega SG-1000",
+    "rom_extensions": ["sg"],
+    "default_pad": "standard",
+    "players": 2,
+    "preferred_core": "genesis_plus_gx_libretro",
+    "rdb_names": ["Sega - SG-1000"],
+    "pads": {
+      "standard": {
+        "display_name": "SG-1000 Controller",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "1",          "label": "1",           "libretro": 0,  "keys": ["J", "U", "1"],     "buttons": ["South"]},
+          {"id": "2",          "label": "2",           "libretro": 8,  "keys": ["K", "I", "2"],     "buttons": ["East"]}
+        ]
+      }
+    }
+  },
+  "snes": {
+    "display_name": "Nintendo SNES",
+    "rom_extensions": ["sfc", "smc"],
+    "default_pad": "standard",
+    "players": 2,
+    "preferred_core": "snes9x_libretro",
+    "rdb_names": ["Nintendo - Super Nintendo Entertainment System", "Nintendo - SNES"],
+    "pads": {
+      "standard": {
+        "display_name": "SNES Controller",
+        "buttons": [
+          {"id": "dpad_up",    "label": "D-Pad Up",    "libretro": 4,  "keys": ["W", "ArrowUp"],    "buttons": ["DPadUp"]},
+          {"id": "dpad_down",  "label": "D-Pad Down",  "libretro": 5,  "keys": ["S", "ArrowDown"],  "buttons": ["DPadDown"]},
+          {"id": "dpad_left",  "label": "D-Pad Left",  "libretro": 6,  "keys": ["A", "ArrowLeft"],  "buttons": ["DPadLeft"]},
+          {"id": "dpad_right", "label": "D-Pad Right", "libretro": 7,  "keys": ["D", "ArrowRight"], "buttons": ["DPadRight"]},
+          {"id": "a",          "label": "A",           "libretro": 8,  "keys": ["J", "1"],          "buttons": ["South"]},
+          {"id": "b",          "label": "B",           "libretro": 0,  "keys": ["K", "2"],          "buttons": ["East"]},
+          {"id": "x",          "label": "X",           "libretro": 9,  "keys": ["U", "4"],          "buttons": ["West"]},
+          {"id": "y",          "label": "Y",           "libretro": 1,  "keys": ["I", "5"],          "buttons": ["North"]},
+          {"id": "l",          "label": "L",           "libretro": 10, "keys": ["L", "3"],          "buttons": ["LeftTrigger"]},
+          {"id": "r",          "label": "R",           "libretro": 11, "keys": ["O", "6"],          "buttons": ["RightTrigger"]},
+          {"id": "select",     "label": "Select",      "libretro": 2,  "keys": ["Backspace"],       "buttons": ["Select"]},
+          {"id": "start",      "label": "Start",       "libretro": 3,  "keys": ["Enter"],           "buttons": ["Start"]}
+        ]
+      }
+    }
+  }
+}

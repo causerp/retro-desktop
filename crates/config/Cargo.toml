@@ -1,0 +1,25 @@
+[package]
+build = "build.rs"
+description = "Settings, catalog databases, paths, translations, archives, RDB parsing, and library scanning."
+edition.workspace = true
+license.workspace = true
+name = "app-config"
+version.workspace = true
+
+[dependencies]
+crc32fast = { workspace = true }
+directories = { workspace = true }
+log = { workspace = true }
+md-5 = { workspace = true }
+rmpv = { workspace = true }
+serde = { workspace = true }
+serde_json = "1.0.154"
+sevenz-rust2 = { workspace = true }
+zip = { workspace = true }
+
+[build-dependencies]
+serde = { workspace = true }
+serde_json = "1.0.154"
+
+[lints]
+workspace = true

@@ -1,0 +1,546 @@
+{
+  "2048_libretro": {
+    "display_name": "2048",
+    "systems": [],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "standalone": true,
+    "enabled_by_default": true,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 64
+    },
+    "known_issues": [],
+    "notes": "Standalone puzzle game built into the core. No ROM required."
+  },
+  "bsnes_libretro": {
+    "display_name": "bsnes",
+    "systems": [
+      "snes"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 1024
+    },
+    "known_issues": [],
+    "notes": "Cycle-accurate SNES emulation. Slower than Snes9x; use for games Snes9x fails."
+  },
+  "dosbox_core_libretro": {
+    "display_name": "DOSBox-Core",
+    "systems": [
+      "dos"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": true,
+    "keyboard_passthrough": true,
+    "core_compresses_saves": false,
+    "forwards_archives": [
+      "zip",
+      "7z"
+    ],
+    "recommended": {
+      "audio_latency": "high",
+      "video_filter": "nearest",
+      "estimated_state_kb": 800
+    },
+    "known_issues": [
+      "Requires clicking inside the game viewport to capture the mouse and keyboard",
+      "Most DOS games need keyboard input, so expect to use Ctrl+Alt to release regularly"
+    ],
+    "notes": "Closest to upstream DOSBox behavior. Native MIDI, cycle-accurate OPL3, MT-32, experimental 3dfx Voodoo."
+  },
+  "dosbox_pure_libretro": {
+    "display_name": "DOSBox Pure",
+    "systems": [
+      "dos"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": true,
+    "keyboard_passthrough": true,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "forwards_archives": [
+      "zip",
+      "7z"
+    ],
+    "recommended": {
+      "audio_latency": "high",
+      "video_filter": "nearest",
+      "estimated_state_kb": 800
+    },
+    "known_issues": [
+      "Requires clicking inside the game viewport to capture the mouse and keyboard",
+      "Most DOS games need keyboard input, so expect to use Ctrl+Alt to release regularly"
+    ],
+    "notes": "Turnkey DOSBox fork. Loads games from ZIPs directly, auto-maps gamepads, has an onscreen keyboard."
+  },
+  "fceumm_libretro": {
+    "display_name": "FCEUmm",
+    "systems": [
+      "nes"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "bios": [
+      {
+        "path": "disksys.rom",
+        "description": "Famicom Disk System BIOS",
+        "size": 8192,
+        "md5": [
+          "ca30b50f880eb660a320674ed365ef7a"
+        ]
+      }
+    ],
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 130
+    },
+    "known_issues": [],
+    "notes": "Fast NES/Famicom emulator with good compatibility."
+  },
+  "flycast_libretro": {
+    "display_name": "Flycast",
+    "systems": [
+      "dreamcast"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "forwards_archives": [
+      "zip",
+      "7z"
+    ],
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 3000
+    },
+    "known_issues": [
+      "Requires Dreamcast BIOS files (dc/dc_boot.bin, dc/dc_flash.bin)",
+      "Requires hardware rendering (OpenGL 3.0 / OpenGL Core 3.1 / OpenGL ES 2.0 / Vulkan 1.1 / Direct3D 11)"
+    ],
+    "notes": "Dreamcast, Naomi, Naomi 2 and Atomiswave emulator. The only mature open-source Dreamcast emulator with a libretro port."
+  },
+  "genesis_plus_gx_libretro": {
+    "default": true,
+    "display_name": "Genesis Plus GX",
+    "systems": [
+      "genesis",
+      "mastersystem",
+      "gamegear",
+      "sg1000",
+      "segacd"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 280
+    },
+    "known_issues": [
+      "Requires Sega CD BIOS (bios_CD_U.bin, bios_CD_E.bin, or bios_CD_J.bin) for Sega CD games"
+    ],
+    "notes": "Reference implementation. Handles Genesis, Master System, Game Gear, SG-1000 and Sega CD.",
+    "bios": [
+      {
+        "path": "bios_CD_U.bin",
+        "description": "Sega CD US BIOS",
+        "size": 131072,
+        "md5": [
+          "2efd74e3232ff260e371b99f84024f7f",
+          "854b9150240a198070150e4566ae1290"
+        ]
+      },
+      {
+        "path": "bios_CD_E.bin",
+        "description": "Sega CD EU BIOS",
+        "size": 131072,
+        "md5": [
+          "e66fa1dc5820d254611fdcdba0662372"
+        ]
+      },
+      {
+        "path": "bios_CD_J.bin",
+        "description": "Sega CD JP BIOS",
+        "size": 131072,
+        "md5": [
+          "278a9397d192149e84e820ac621a8edd"
+        ]
+      },
+      {
+        "path": "bios_MD.bin",
+        "description": "Mega Drive TMSS boot ROM",
+        "size": 2048,
+        "md5": [
+          "d3293ebaaa7f4eb2a6766b68a0fb4609"
+        ],
+        "required": false
+      },
+      {
+        "path": "bios_E.sms",
+        "description": "Master System EU BIOS",
+        "size": 8192,
+        "md5": [
+          "840481177270d5642a14ca71ee72844c"
+        ],
+        "required": false
+      },
+      {
+        "path": "bios_U.sms",
+        "description": "Master System US BIOS",
+        "size": 8192,
+        "md5": [
+          "840481177270d5642a14ca71ee72844c"
+        ],
+        "required": false
+      },
+      {
+        "path": "bios_J.sms",
+        "description": "Master System JP BIOS",
+        "size": 8192,
+        "md5": [
+          "24a519c53f67b00640d0048ef7089105"
+        ],
+        "required": false
+      },
+      {
+        "path": "bios.gg",
+        "description": "Game Gear BIOS",
+        "size": 1024,
+        "md5": [
+          "672e104c3be3a238301aceffc3b23fd6"
+        ],
+        "required": false
+      },
+      {
+        "path": "sk.bin",
+        "description": "Sonic & Knuckles ROM",
+        "size": 2097152,
+        "md5": [
+          "4ea493ea4e9f6c9ebfccbdb15110367e"
+        ],
+        "required": false
+      },
+      {
+        "path": "sk2chip.bin",
+        "description": "Sonic & Knuckles UPMEM ROM",
+        "size": 262144,
+        "md5": [
+          "b4e76e416b887f4e7413ba76fa735f16"
+        ],
+        "required": false
+      },
+      {
+        "path": "areplay.bin",
+        "description": "Action Replay ROM",
+        "size": 32768,
+        "md5": [
+          "a0028b3043f9d59ceeb03da5b073b30d"
+        ],
+        "required": false
+      },
+      {
+        "path": "ggenie.bin",
+        "description": "Game Genie ROM",
+        "size": 32768,
+        "md5": [
+          "e8af7fe115a75c849f6aab3701e7799b"
+        ],
+        "required": false
+      }
+    ]
+  },
+  "kronos_libretro": {
+    "display_name": "Kronos",
+    "systems": [
+      "saturn"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "rewind_enabled": false,
+      "estimated_state_kb": 3000
+    },
+    "known_issues": [
+      "Requires Saturn BIOS image (kronos/saturn_bios.bin)",
+      "Requires hardware rendering (OpenGL Core 4.3)"
+    ],
+    "notes": "Yabause fork with modern features: internal resolution increases, hardware rendering. Faster than Beetle Saturn, less accurate."
+  },
+  "mednafen_psx_hw_libretro": {
+    "display_name": "Beetle PSX HW",
+    "systems": [
+      "psx"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "rewind_enabled": false,
+      "estimated_state_kb": 3000
+    },
+    "known_issues": [
+      "Requires a real PSX BIOS image (scph5500.bin / scph5501.bin / scph5502.bin)",
+      "OpenGL renderer has graphical glitches; prefer Vulkan for hardware rendering",
+      "Requires hardware rendering (OpenGL Core 3.3 or Vulkan)"
+    ],
+    "notes": "Mednafen PSX with OpenGL/Vulkan renderers. Software renderer is the accuracy reference. Prefer the non-HW Beetle PSX if you don't have working HW render."
+  },
+  "mednafen_saturn_libretro": {
+    "display_name": "Beetle Saturn",
+    "systems": [
+      "saturn"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "rewind_enabled": false,
+      "estimated_state_kb": 3000
+    },
+    "known_issues": [
+      "Requires Saturn BIOS image (sega_101.bin for JP, mpr-17933.bin for US/EU)",
+      "Software renderer only; no internal resolution increases",
+      "High CPU requirements"
+    ],
+    "notes": "Mednafen Saturn. The accuracy reference for Saturn emulation. Software-rendered; no upscaling."
+  },
+  "mesen_libretro": {
+    "display_name": "Mesen",
+    "systems": [
+      "nes"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "bios": [
+      {
+        "path": "disksys.rom",
+        "description": "Famicom Disk System BIOS",
+        "size": 8192,
+        "md5": [
+          "ca30b50f880eb660a320674ed365ef7a"
+        ]
+      }
+    ],
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 500
+    },
+    "known_issues": [],
+    "notes": "Cycle-accurate NES emulator. Slower than FCEUmm; use for games FCEUmm fails."
+  },
+  "mupen64plus_next_libretro": {
+    "display_name": "Mupen64Plus-Next",
+    "systems": [
+      "n64"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "standalone": false,
+    "enabled_by_default": false,
+    "forwards_archives": [],
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "rewind_enabled": false,
+      "estimated_state_kb": 3000
+    },
+    "known_issues": [
+      "Requires hardware rendering (OpenGL Core >= 3.3 / OpenGL ES >= 2.0)",
+      "64DD games require the Mupen64plus/IPL.n64 firmware"
+    ],
+    "notes": "Up-to-date Mupen64Plus port with GLideN64 (default), Angrylion (accurate) and ParaLLEl-RDP renderers. Good default choice for N64 once hardware rendering lands."
+  },
+  "mgba_libretro": {
+    "display_name": "mGBA",
+    "systems": [
+      "gba",
+      "gb",
+      "gbc"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 400
+    },
+    "known_issues": [],
+    "notes": "Reference implementation for Game Boy Advance / Game Boy / Game Boy Color.",
+    "bios": [
+      {
+        "path": "gba_bios.bin",
+        "description": "Game Boy Advance BIOS",
+        "size": 16384,
+        "md5": [
+          "a860e8c0b6d573d191e4ec7db1b1e4f6"
+        ],
+        "required": false
+      },
+      {
+        "path": "gb_bios.bin",
+        "description": "Game Boy BIOS",
+        "size": 256,
+        "md5": [
+          "32fbbd84168d3482956eb3c5051637f5"
+        ],
+        "required": false
+      },
+      {
+        "path": "gbc_bios.bin",
+        "description": "Game Boy Color BIOS",
+        "size": 2304,
+        "md5": [
+          "dbfce9db9deaa2567f6a84fde55f9680"
+        ],
+        "required": false
+      }
+    ]
+  },
+  "picodrive_libretro": {
+    "display_name": "PicoDrive",
+    "systems": [
+      "genesis",
+      "mastersystem",
+      "gamegear",
+      "sg1000",
+      "sega32x",
+      "segacd"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "bios": [
+      {
+        "path": "bios_CD_U.bin",
+        "description": "Sega CD US BIOS",
+        "size": 131072,
+        "md5": [
+          "2efd74e3232ff260e371b99f84024f7f",
+          "854b9150240a198070150e4566ae1290"
+        ]
+      },
+      {
+        "path": "bios_CD_E.bin",
+        "description": "Sega CD EU BIOS",
+        "size": 131072,
+        "md5": [
+          "e66fa1dc5820d254611fdcdba0662372"
+        ]
+      },
+      {
+        "path": "bios_CD_J.bin",
+        "description": "Sega CD JP BIOS",
+        "size": 131072,
+        "md5": [
+          "278a9397d192149e84e820ac621a8edd"
+        ]
+      }
+    ],
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 280
+    },
+    "known_issues": [
+      "Lower accuracy than Genesis Plus GX for MD/MS/GG",
+      "Requires Sega CD BIOS for Sega CD games"
+    ],
+    "notes": "Fast portable emulator for many Sega consoles. Only open-source core with Sega 32X support. Stable savestates."
+  },
+  "snes9x_libretro": {
+    "display_name": "Snes9x",
+    "systems": [
+      "snes"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 320
+    },
+    "known_issues": [],
+    "notes": "Fast, compatible with nearly all SNES games.",
+    "bios": [
+      {
+        "path": "BS-X.bin",
+        "description": "BS-X Satellaview BIOS",
+        "size": 1048576,
+        "md5": [
+          "fed4d8242cfbed61343d53d48432aced"
+        ],
+        "required": false
+      },
+      {
+        "path": "STBIOS.bin",
+        "description": "Sufami Turbo BIOS",
+        "size": 262144,
+        "md5": [
+          "d3a44ba7d42a74d3ac58cb9c14c6a5ca"
+        ],
+        "required": false
+      }
+    ]
+  },
+  "swanstation_libretro": {
+    "display_name": "SwanStation",
+    "systems": [
+      "psx"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "rewind_enabled": false,
+      "estimated_state_kb": 3000
+    },
+    "known_issues": [
+      "Official libretro page states a BIOS is required; current README says OpenBIOS fallback is used when none is present. A real BIOS is recommended for compatibility."
+    ],
+    "notes": "DuckStation fork. Faster than Beetle PSX HW. D3D11/Vulkan/OpenGL renderers. BIOS optional via OpenBIOS per current README."
+  }
+}

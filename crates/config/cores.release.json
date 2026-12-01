@@ -1,0 +1,303 @@
+{
+  "mesen_libretro": {
+    "display_name": "Mesen",
+    "systems": [
+      "nes"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "bios": [
+      {
+        "path": "disksys.rom",
+        "description": "Famicom Disk System BIOS",
+        "size": 8192,
+        "md5": [
+          "ca30b50f880eb660a320674ed365ef7a"
+        ]
+      }
+    ],
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 500
+    },
+    "known_issues": [],
+    "notes": "Cycle-accurate NES emulator; the v1 NES core."
+  },
+  "genesis_plus_gx_libretro": {
+    "default": true,
+    "display_name": "Genesis Plus GX",
+    "systems": [
+      "genesis",
+      "mastersystem",
+      "gamegear",
+      "sg1000",
+      "segacd"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "bios": [
+      {
+        "path": "bios_CD_U.bin",
+        "description": "Sega CD US BIOS",
+        "size": 131072,
+        "md5": [
+          "2efd74e3232ff260e371b99f84024f7f",
+          "854b9150240a198070150e4566ae1290"
+        ]
+      },
+      {
+        "path": "bios_CD_E.bin",
+        "description": "Sega CD EU BIOS",
+        "size": 131072,
+        "md5": [
+          "e66fa1dc5820d254611fdcdba0662372"
+        ]
+      },
+      {
+        "path": "bios_CD_J.bin",
+        "description": "Sega CD JP BIOS",
+        "size": 131072,
+        "md5": [
+          "278a9397d192149e84e820ac621a8edd"
+        ]
+      },
+      {
+        "path": "bios_MD.bin",
+        "description": "Mega Drive TMSS boot ROM",
+        "size": 2048,
+        "md5": [
+          "d3293ebaaa7f4eb2a6766b68a0fb4609"
+        ],
+        "required": false
+      },
+      {
+        "path": "bios_E.sms",
+        "description": "Master System EU BIOS",
+        "size": 8192,
+        "md5": [
+          "840481177270d5642a14ca71ee72844c"
+        ],
+        "required": false
+      },
+      {
+        "path": "bios_U.sms",
+        "description": "Master System US BIOS",
+        "size": 8192,
+        "md5": [
+          "840481177270d5642a14ca71ee72844c"
+        ],
+        "required": false
+      },
+      {
+        "path": "bios_J.sms",
+        "description": "Master System JP BIOS",
+        "size": 8192,
+        "md5": [
+          "24a519c53f67b00640d0048ef7089105"
+        ],
+        "required": false
+      },
+      {
+        "path": "bios.gg",
+        "description": "Game Gear BIOS",
+        "size": 1024,
+        "md5": [
+          "672e104c3be3a238301aceffc3b23fd6"
+        ],
+        "required": false
+      },
+      {
+        "path": "sk.bin",
+        "description": "Sonic & Knuckles ROM",
+        "size": 2097152,
+        "md5": [
+          "4ea493ea4e9f6c9ebfccbdb15110367e"
+        ],
+        "required": false
+      },
+      {
+        "path": "sk2chip.bin",
+        "description": "Sonic & Knuckles UPMEM ROM",
+        "size": 262144,
+        "md5": [
+          "b4e76e416b887f4e7413ba76fa735f16"
+        ],
+        "required": false
+      },
+      {
+        "path": "areplay.bin",
+        "description": "Action Replay ROM",
+        "size": 32768,
+        "md5": [
+          "a0028b3043f9d59ceeb03da5b073b30d"
+        ],
+        "required": false
+      },
+      {
+        "path": "ggenie.bin",
+        "description": "Game Genie ROM",
+        "size": 32768,
+        "md5": [
+          "e8af7fe115a75c849f6aab3701e7799b"
+        ],
+        "required": false
+      }
+    ],
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 280
+    },
+    "known_issues": [
+      "Requires Sega CD BIOS (bios_CD_U.bin, bios_CD_E.bin, or bios_CD_J.bin) for Sega CD games"
+    ],
+    "notes": "Reference implementation. Handles Genesis, Master System, Game Gear, SG-1000 and Sega CD."
+  },
+  "mgba_libretro": {
+    "display_name": "mGBA",
+    "systems": [
+      "gba",
+      "gb",
+      "gbc"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 400
+    },
+    "known_issues": [],
+    "notes": "Reference implementation for Game Boy Advance / Game Boy / Game Boy Color.",
+    "bios": [
+      {
+        "path": "gba_bios.bin",
+        "description": "Game Boy Advance BIOS",
+        "size": 16384,
+        "md5": [
+          "a860e8c0b6d573d191e4ec7db1b1e4f6"
+        ],
+        "required": false
+      },
+      {
+        "path": "gb_bios.bin",
+        "description": "Game Boy BIOS",
+        "size": 256,
+        "md5": [
+          "32fbbd84168d3482956eb3c5051637f5"
+        ],
+        "required": false
+      },
+      {
+        "path": "gbc_bios.bin",
+        "description": "Game Boy Color BIOS",
+        "size": 2304,
+        "md5": [
+          "dbfce9db9deaa2567f6a84fde55f9680"
+        ],
+        "required": false
+      }
+    ]
+  },
+  "picodrive_libretro": {
+    "display_name": "PicoDrive",
+    "systems": [
+      "genesis",
+      "mastersystem",
+      "gamegear",
+      "sg1000",
+      "sega32x",
+      "segacd"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "bios": [
+      {
+        "path": "bios_CD_U.bin",
+        "description": "Sega CD US BIOS",
+        "size": 131072,
+        "md5": [
+          "2efd74e3232ff260e371b99f84024f7f",
+          "854b9150240a198070150e4566ae1290"
+        ]
+      },
+      {
+        "path": "bios_CD_E.bin",
+        "description": "Sega CD EU BIOS",
+        "size": 131072,
+        "md5": [
+          "e66fa1dc5820d254611fdcdba0662372"
+        ]
+      },
+      {
+        "path": "bios_CD_J.bin",
+        "description": "Sega CD JP BIOS",
+        "size": 131072,
+        "md5": [
+          "278a9397d192149e84e820ac621a8edd"
+        ]
+      }
+    ],
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 280
+    },
+    "known_issues": [
+      "Lower accuracy than Genesis Plus GX for MD/MS/GG",
+      "Requires Sega CD BIOS for Sega CD games"
+    ],
+    "notes": "Fast portable emulator for many Sega consoles. Only open-source core with Sega 32X support. Stable savestates."
+  },
+  "snes9x_libretro": {
+    "display_name": "Snes9x",
+    "systems": [
+      "snes"
+    ],
+    "compatibility": "stable",
+    "needs_mouse": false,
+    "keyboard_passthrough": false,
+    "core_compresses_saves": false,
+    "enabled_by_default": true,
+    "recommended": {
+      "audio_latency": "medium",
+      "video_filter": "nearest",
+      "estimated_state_kb": 320
+    },
+    "known_issues": [],
+    "notes": "Fast, compatible with nearly all SNES games.",
+    "bios": [
+      {
+        "path": "BS-X.bin",
+        "description": "BS-X Satellaview BIOS",
+        "size": 1048576,
+        "md5": [
+          "fed4d8242cfbed61343d53d48432aced"
+        ],
+        "required": false
+      },
+      {
+        "path": "STBIOS.bin",
+        "description": "Sufami Turbo BIOS",
+        "size": 262144,
+        "md5": [
+          "d3a44ba7d42a74d3ac58cb9c14c6a5ca"
+        ],
+        "required": false
+      }
+    ]
+  }
+}
