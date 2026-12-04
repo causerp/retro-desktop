@@ -1,15 +1,16 @@
 # 16. Widget wrappers: Win32-aligned controls
 
-Every interactive egui control the app uses goes through
-`crates/egui-kit/src/widgets/`. Same public API as egui for the default
+Every interactive egui control the app uses comes from the external
+`egui-kit` dependency (its `src/widgets/`). Same public API as egui for the default
 path, so the call-site change is a namespace swap. Win32 behavior fixes
 live inside the wrapper; call sites do not change when a control's
 behavior changes.
 
-The crate depends on no other project crate. Use the gallery to iterate:
+The kit depends on no other project crate. Run the gallery from the
+egui-kit checkout:
 
 ```sh
-cargo run -p retro-egui-kit --example gallery
+cargo run --example gallery
 ```
 
 ## 16.1 Contract
@@ -95,7 +96,7 @@ hover to `OptionMeta`; the kit has no settings dependency.
 ## 16.5 Directory
 
 ```
-crates/egui-kit/src/widgets/
+egui-kit/src/widgets/          # external repository
 ├── mod.rs
 ├── common.rs              highlight_job
 ├── label.rs

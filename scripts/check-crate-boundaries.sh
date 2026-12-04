@@ -18,7 +18,6 @@ forbid() {
 }
 
 forbid crates/frontend/Cargo.toml egui eframe
-forbid crates/egui-kit/Cargo.toml app-config retro-core retro-frontend retro-ui-egui
 forbid crates/ui-egui/Cargo.toml retro-core retro-ipc retro-worker
 forbid crates/core/Cargo.toml egui eframe
 forbid crates/config/Cargo.toml retro-core retro-frontend retro-ui-egui egui

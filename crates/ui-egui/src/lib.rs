@@ -19,12 +19,12 @@ mod toolbar;
 mod wgpu;
 mod windows;
 
-pub(crate) use retro_egui_kit::{icons, theme, widgets};
+pub(crate) use egui_kit::{icons, theme, widgets};
 
 pub use app::AppUi;
 pub use app_icon::{app_icon, app_icon_at};
+pub use egui_kit::{install_image_loaders, setup_fonts};
 pub use input::spawn_gamepad_thread;
-pub use retro_egui_kit::{install_image_loaders, setup_fonts};
 pub use retro_frontend::session::{PendingHwReady, SessionApi, SessionView};
 pub use retro_frontend::types::{AppState, LibraryState, OsdPage, OsdState, SettingsTab};
 pub use retro_frontend::CoreCacheEntry;

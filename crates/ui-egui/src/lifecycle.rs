@@ -20,7 +20,7 @@ impl AppUi {
             return;
         }
         let theme = Theme::from_config(&self.config.global.theme).unwrap_or(Theme::Fusion);
-        self.theme_palette = retro_egui_kit::theme::apply(ctx, theme, system_dark);
+        self.theme_palette = egui_kit::theme::apply(ctx, theme, system_dark);
         let osd_theme = self
             .config
             .global

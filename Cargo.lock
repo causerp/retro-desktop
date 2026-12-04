@@ -941,6 +941,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "egui-kit"
+version = "1.0.0"
+source = "git+https://github.com/causerp/egui-kit?rev=ee5a232538657c3ff8ac8a26df098207bd0b66e1#ee5a232538657c3ff8ac8a26df098207bd0b66e1"
+dependencies = [
+ "egui",
+ "egui-lucide",
+ "egui_extras",
+ "egui_native_look",
+ "log",
+]
+
+[[package]]
 name = "egui-lucide"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3317,19 +3329,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "retro-egui-kit"
-version = "1.0.0"
-dependencies = [
- "eframe",
- "egui",
- "egui-lucide",
- "egui_extras",
- "egui_native_look",
- "env_logger",
- "log",
-]
-
-[[package]]
 name = "retro-frontend"
 version = "1.0.0"
 dependencies = [
@@ -3350,6 +3349,7 @@ dependencies = [
  "app-config",
  "eframe",
  "egui",
+ "egui-kit",
  "egui-lucide",
  "egui_extras",
  "gilrs",
@@ -3357,7 +3357,6 @@ dependencies = [
  "log",
  "naga",
  "resvg 0.50.0",
- "retro-egui-kit",
  "retro-frontend",
  "rfd",
  "serde_json",

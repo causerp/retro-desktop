@@ -70,7 +70,8 @@ Grouped by feature area. Not exhaustive — the code is the truth.
   `CoreOptionsNav`.
 - Single `SessionApi` command surface; `Runtime::start()` composition
   root; backend types re-exported so UI crates do not depend on core.
-- `retro-egui-kit` extraction with a standalone gallery. §16.
+- `egui-kit` extracted, consumed as a pinned dependency, and kept with a
+  standalone gallery. §16.
 - Crate consolidation: worker and ipc live in `retro-core`;
   `retro-worker` / `retro-ipc` removed. §2.
 

@@ -171,20 +171,17 @@ a hybrid musl build.
 cargo build --workspace --release
 ```
 
-Iterate on the shared egui widgets and theme without the emulator
-backend:
-
-```sh
-cargo run -p retro-egui-kit --example gallery
-```
+Iterate on the shared egui widgets and theme in the `egui-kit`
+repository; run its gallery from that checkout with
+`cargo run --example gallery`.
 
 The resulting binary is `target/release/retro-desktop` (or
 `retro-desktop.exe` on Windows). It expects cores in `cores/` next to the
 executable, or accepts a core path as its first argument / via
 `RETRO_CORE_PATH`.
 
-`crates/config` and `crates/egui-kit` are platform-neutral. WASM is not a
-target; the two-process model and core loading are not portable.
+`crates/config` and the external `egui-kit` are platform-neutral. WASM is
+not a target; the two-process model and core loading are not portable.
 
 ## Running
 
@@ -255,7 +252,7 @@ There is no legacy save-state reader.
 
 - `crates/core` - backend: libretro ABI, IPC, worker host.
 - `crates/frontend` - UI-agnostic logic, `SessionApi`, runtime.
-- `crates/ui-egui` - egui adapter; `crates/egui-kit` - widgets/theme.
+- `crates/ui-egui` - egui adapter; external `egui-kit` - widgets/theme.
 - `crates/config` - settings, databases, paths, library.
 
 ## Contributing

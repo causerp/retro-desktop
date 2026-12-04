@@ -6,8 +6,11 @@
 | `crates/config` | lib | `config.json`, `Translations`, compile-time DBs, paths, library, archives |
 | `crates/core` | lib | libretro FFI, callbacks, video/audio, hardware rendering, shared state, IPC, worker host |
 | `crates/frontend` | lib | UI-agnostic logic, `SessionApi`, runtime composition, actions, input, library models |
-| `crates/egui-kit` | lib | egui design system: widgets, theme, fonts, icons, gallery example |
+| `egui-kit` (git) | dep | external egui design system: widgets, theme, fonts, icons, gallery example |
 | `crates/ui-egui` | lib | egui screens, frame loop, menus, OSD, settings, `run()` |
+
+Paths under `egui-kit/` elsewhere in these docs refer to the external
+dependency's repository.
 
 Dependency direction:
 
@@ -21,6 +24,8 @@ config <- core <- frontend <- ui-egui <- app
 - `ui-*` never depends on `core` directly; the facade in `retro-frontend`
   re-exports backend types.
 - `frontend` has no egui/eframe dependency.
+- `egui-kit` is an external git dependency pinned in `Cargo.lock`; it is
+  not a workspace member.
 - `egui-kit` depends on no other project crate.
 - Guardrail: `scripts/check-crate-boundaries.sh` (CI).
 
@@ -148,11 +153,11 @@ Drives two decisions:
 - `settings/` - write-back handlers and shared settings types.
 - `core_cache.rs`, `core_scan.rs`, `types.rs`.
 
-`crates/egui-kit/src/`:
+`egui-kit/src/` (external repository):
 - `widgets/` - one file per control; `combo/`, `selectable_table/`.
 - `theme/` - `mod.rs`, `palettes.rs`, `contrast.rs`.
 - `font.rs`, `icons.rs`.
-- `examples/gallery.rs` - standalone bench; `cargo run -p retro-egui-kit --example gallery`.
+- `examples/gallery.rs` - standalone gallery, run from the egui-kit checkout.
 - `assets/` - embedded Inter fonts.
 
 `crates/ui-egui/src/`:

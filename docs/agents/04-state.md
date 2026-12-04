@@ -43,7 +43,7 @@ source of bugs.
 | Shutdown flags | worker only | `SharedState.shutdown_requested`, `core_loop_done` |
 | Mouse grab | parent only | `AppUi.mouse_grabbed`, `grab_last_pos` |
 | Window state | parent only | `AppUi.is_fullscreen`, eframe persistence |
-| Theme tokens | parent only | `crates/egui-kit/src/theme/` |
+| Theme tokens | parent only | `egui-kit/src/theme/` |
 | Shortcut bindings | parent only | `config.shortcuts.bindings` |
 | Pad bindings | parent only | `config.input.consoles[<console>]` |
 | Per-game profile | parent only | `<base>/games/<hash>.json` sidecar |

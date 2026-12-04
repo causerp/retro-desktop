@@ -5,7 +5,6 @@ members = [
     "apps/desktop-egui",
     "crates/config",
     "crates/core",
-    "crates/egui-kit",
     "crates/frontend",
     "crates/ui-egui",
 ]
@@ -31,6 +30,7 @@ eframe = { version = "0.37.0", default-features = false, features = [
     ] }
 egui = "0.37.0"
 egui_extras = { version = "0.37.0", default-features = false, features = ["svg"] }
+egui-kit = { git = "https://github.com/causerp/egui-kit", rev = "ee5a232538657c3ff8ac8a26df098207bd0b66e1" }
 env_logger = { version = "0.11.12", default-features = false }
 gilrs = "0.11.2"
 image = { version = "0.25.10", default-features = false, features = ["png"] }

@@ -1,6 +1,7 @@
 # 14. Where to edit X
 
-Cheat sheet. Full procedures in §8. Update this table in the same PR
+Cheat sheet. Full procedures in §8. Paths under `egui-kit/` refer to
+the external dependency's repository. Update this table in the same PR
 that moves an edit site.
 
 | I want to add... | File |
@@ -11,7 +12,7 @@ that moves an edit site.
 | An OSD page | `osd/<name>.rs` (items, page_title_key, handle_esc, activate, render_body); `OsdPage` variant in `crates/frontend/src/types.rs`; arms in `osd_items`, `osd_page_title_key`, `render_body` dispatch, `apply_page_action` |
 | An OSD item | `osd/main.rs` / `close_game.rs` - extend `ITEM_KEYS`, add `activate` arm |
 | A settings tab | `settings/tabs/<name>.rs` or `<name>/mod.rs`; `settings/tabs/mod.rs`; `render_settings_content` arm; `nav.rs` entry; `info/collect.rs::section_info`; `SettingsTab` variant |
-| A settings row (with description) | `settings_row_meta` + `OptionMeta` in `ui-egui/src/settings/tabs/<tab>.rs`; rows come from `retro-egui-kit`; locales (§8.8, §16) |
+| A settings row (with description) | `settings_row_meta` + `OptionMeta` in `ui-egui/src/settings/tabs/<tab>.rs`; rows come from `egui-kit`; locales (§8.8, §16) |
 | A settings row (no description) | `ui.horizontal(...)` + `widgets::Label(...)`. Rare. |
 | A settings warning | `settings/info/collect.rs::collect_info_lines` (§8.20) |
 | A modal (blocking) | `modals.rs` |
@@ -19,20 +20,20 @@ that moves an edit site.
 | A numeric field with presets | `widgets::EditableNumeric` (§16) |
 | A string field with presets | `widgets::StringCombo` (§16) |
 | A list | `widgets::SelectableTable` (§5.6.2, §8.13, §16) |
-| A new interactive control | `crates/egui-kit/src/widgets/<name>.rs` (struct impl `Widget` + free function); re-export from `widgets/mod.rs`; add a gallery section (§16) |
-| A custom control with no egui counterpart | `crates/egui-kit/src/widgets/<name>.rs`; options struct with `Default`; re-export + gallery (§16) |
+| A new interactive control | `egui-kit/src/widgets/<name>.rs` (struct impl `Widget` + free function); re-export from `widgets/mod.rs`; add a gallery section (§16) |
+| A custom control with no egui counterpart | `egui-kit/src/widgets/<name>.rs`; options struct with `Default`; re-export + gallery (§16) |
 | A new option on an existing control | Builder method or opts-struct field with `Default`. Free-function path untouched (§16.1) |
-| A Win32 fix for an existing control | Inside `crates/egui-kit/src/widgets/<name>.rs`. Call sites never change (§16.1) |
-| A theme | `crates/egui-kit/src/theme/mod.rs` variant + `palette()` / `label()` / `config_value()` / `from_config()`; `palettes.rs` fn; group entry (§5.1.9, §8.19) |
-| A color change | `crates/egui-kit/src/theme/palettes.rs`, that theme's fn (§8.18) |
+| A Win32 fix for an existing control | Inside `egui-kit/src/widgets/<name>.rs`. Call sites never change (§16.1) |
+| A theme | `egui-kit/src/theme/mod.rs` variant + `palette()` / `label()` / `config_value()` / `from_config()`; `palettes.rs` fn; group entry (§5.1.9, §8.19) |
+| A color change | `egui-kit/src/theme/palettes.rs`, that theme's fn (§8.18) |
 | A language | `locales/<code>.json` + rebuild (§5.5, §8.23) |
 | A shortcut | `shortcuts.rs::SHORTCUTS` + locale key; fire from `handle_global_shortcuts` or `handle_input`; menu hint via `shortcut_combo` (§8.12) |
 | A shortcut gate | `ShortcutGate` + handler in `handle_global_shortcuts` / `handle_input` |
 | Zoom limits / step | `menu/mod.rs::ZOOM_MIN` / `ZOOM_MAX` / `ZOOM_STEP_PCT`; presets in `interface/appearance.rs` (§8.17) |
 | A new `OptionMeta` field | `settings/info/mod.rs::OptionMeta` + every construction site. Do not add speculatively. |
 | A new `InfoLine` variant | `settings/info/mod.rs::InfoLine` + render arm in `render_info_panel` |
-| A new `ColumnKind` | `crates/egui-kit/src/widgets/selectable_table/columns.rs::ColumnKind` + `compute_column_widths` |
-| A new `TableAction` variant | `crates/egui-kit/src/widgets/selectable_table/mod.rs::TableAction` + every `match action` caller |
+| A new `ColumnKind` | `egui-kit/src/widgets/selectable_table/columns.rs::ColumnKind` + `compute_column_widths` |
+| A new `TableAction` variant | `egui-kit/src/widgets/selectable_table/mod.rs::TableAction` + every `match action` caller |
 | A config field | `settings/<section>.rs` + `config.json` + `settings/tabs/` (§8.2) |
 | A new settings section | `settings/<section>.rs`; `settings/mod.rs` `pub mod` + `pub use`; `AppConfig` field |
 | A brand string | `crates/config/src/branding.rs`. Read as `app_config::APP_*`, never inline |
@@ -59,7 +60,7 @@ that moves an edit site.
 | An archive format (RAR, tar) | `library/archive.rs` - magic, `ArchiveKind`, dispatch arms, workspace dep (§2.4) |
 | `need_fullpath` core flag | `LibretroCore::need_fullpath` reads ABI. Not policy. |
 | A cache invalidation rule | `library/scanner/cache.rs::CachedEntry::is_fresh` (size + mtime). Change requires cache-format bump. |
-| A warning marker color | `crates/egui-kit/src/theme/mod.rs::warning_color(bg, panel)`. No hardcoded warnings. |
+| A warning marker color | `egui-kit/src/theme/mod.rs::warning_color(bg, panel)`. No hardcoded warnings. |
 | A bold site | `.font(crate::theme::bold(size))`. Not `.strong()` (§5.1.3). |
 | A video display option | `settings/video.rs` + `settings/tabs/video.rs` + `gameplay/running.rs` / `gameplay/display.rs` (§8.25) |
 | A status bar variable | `gameplay/display.rs::gameplay_status_text` `vars` array + `status_bar_format_hint` locales (§8.24) |

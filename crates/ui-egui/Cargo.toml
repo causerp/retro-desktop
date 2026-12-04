@@ -15,7 +15,7 @@ gilrs = { workspace = true }
 image = { workspace = true }
 log = { workspace = true }
 resvg = "0.50.0"
-retro-egui-kit = { path = "../egui-kit" }
+egui-kit = { workspace = true }
 retro-frontend = { path = "../frontend" }
 rfd = { workspace = true }
 

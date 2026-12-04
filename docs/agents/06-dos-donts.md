@@ -186,7 +186,7 @@ Re-verify on egui bump.
 
 ## 6.15 Custom controls
 
-- Every interactive control lives in `crates/egui-kit/src/widgets/`. No
+- Every interactive control lives in `egui-kit/src/widgets/`. No
   `egui::Foo` or `ui.foo(...)` in surface code (§16).
 - Wrapper API matches egui 1:1 for the default path. Adding a required
   parameter is a §16.1 violation.

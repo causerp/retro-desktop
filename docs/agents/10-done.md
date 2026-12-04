@@ -7,7 +7,7 @@
 - `cargo doc --no-deps --locked`
 - `cargo test --locked --all-targets`
 - `cargo test --locked --doc`
-- `cargo build -p retro-egui-kit --examples`
+- `cargo build --examples` in the egui-kit checkout.
 - `./scripts/check-crate-boundaries.sh`
 - `unsafe` touched: every block has `// SAFETY:`.
 - IPC touched: sender + receiver updated.
@@ -232,7 +232,8 @@ a second submitter was added to the core's `VkQueue` (§11.67).
 
 ### egui-kit gallery
 
-- `cargo run -p retro-egui-kit --example gallery` opens without a core.
+- `cargo run --example gallery` from the egui-kit checkout opens without a
+  core.
 - Theme and font switchers update the whole window.
 - Table: arrows / Home / End / PageUp / PageDown / Enter select and
   activate; header click sorts.

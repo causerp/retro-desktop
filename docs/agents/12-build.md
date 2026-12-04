@@ -24,7 +24,7 @@ cargo run -p retro-desktop-egui -- --list-cores
 cargo run -p retro-desktop-egui -- --list-consoles
 cargo run -p retro-desktop-egui -- --list-env
 cargo doc --no-deps --locked --open
-cargo run -p retro-egui-kit --example gallery
+cargo run --example gallery   # in the egui-kit checkout
 ./scripts/check-crate-boundaries.sh
 ```
 

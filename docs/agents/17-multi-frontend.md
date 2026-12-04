@@ -8,7 +8,7 @@ logic another UI would need.
 
 - `retro-core` - backend: libretro ABI, IPC, worker host.
 - `retro-frontend` - app logic, `SessionApi`, `Runtime::start()`.
-- `retro-egui-kit` - egui design system (widgets, theme, fonts).
+- `egui-kit` - egui design system (widgets, theme, fonts).
 - `retro-ui-egui` - egui screens, frame loop, `run()`.
 - `apps/desktop-egui` - `main.rs`, worker/introspect dispatch.
 
@@ -26,7 +26,7 @@ logic another UI would need.
 - Guardrail: `scripts/check-crate-boundaries.sh` in CI.
 - UI crates never import `retro_core::` or `retro_core::ipc::`; use the
   re-exports from `retro-frontend`.
-- A second UI has its own widget kit. `retro-egui-kit` is egui-only; it
+- A second UI has its own widget kit. `egui-kit` is egui-only; it
   is not a cross-framework layer.
 
 ## 17.3 Where logic lives
@@ -76,7 +76,7 @@ logic another UI would need.
 ## 17.7 Adding a UI
 
 1. New `crates/ui-<name>` library.
-2. If it is egui-based, depend on `retro-egui-kit`; otherwise add the
+2. If it is egui-based, depend on `egui-kit`; otherwise add the
    framework's own widget layer.
 3. Expose `pub fn run() -> <framework result>`. Inside:
    `let rt = retro_frontend::runtime::start();`.

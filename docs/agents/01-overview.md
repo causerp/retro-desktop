@@ -29,7 +29,7 @@ complete - see §15. The integer-scale viewport work must not assume
 16-bit resolutions; PS2+ report native resolutions well above 640x480.
 
 **Platforms:** Windows, macOS, Linux, Wine (glow renderer under Wine).
-WASM not a target; `crates/config` and `crates/egui-kit` are reusable,
+WASM not a target; `crates/config` and the external `egui-kit` are reusable,
 `crates/core` and `crates/frontend` are not (§5.3).
 
 **Save-state format:** RDST v1, `.rdstate`. Spec: `docs/rdstate-format.md`.

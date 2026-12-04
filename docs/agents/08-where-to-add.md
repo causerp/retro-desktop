@@ -285,7 +285,7 @@ See §5.4.7, §6.12.
 
 ## 8.18 Theme colors
 
-1. Palette function in `crates/egui-kit/src/theme/palettes.rs`.
+1. Palette function in `egui-kit/src/theme/palettes.rs`.
 2. Update six hex + `dark`. Contrast rules §5.1.9.
 3. Rebuild. Check Fusion light + theme.
 
@@ -296,7 +296,7 @@ No color literals in widget code. If you need a new role, extend
 
 §5.1.9. Summary:
 
-1. `crates/egui-kit/src/theme/mod.rs` `Theme` variant.
+1. `egui-kit/src/theme/mod.rs` `Theme` variant.
 2. Arms in `label()`, `config_value()`, `from_config()`, `palette()`.
 3. Palette fn.
 4. `SYSTEM` / `DARK` / `LIGHT` entry.
